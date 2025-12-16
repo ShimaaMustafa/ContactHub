@@ -1,0 +1,552 @@
+<!DOCTYPE html>
+<html lang="en" class="fontawesome-i2svg-active fontawesome-i2svg-complete">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="ContactHub هو تطبيق ذكي لإدارة جهات الاتصال يساعد المستخدم على حفظ وتنظيم معلومات الأشخاص بشكل سهل وسريع. يتيح التطبيق إضافة وتعديل وحذف جهات الاتصال، مع إمكانية البحث السريع، وتصفية النتائج، وترتيب البيانات بطريقة منظمة. يهدف ContactHub إلى توفير تجربة إدارة بيانات بسيطة، فعّالة، وآمنة، مع واجهة مستخدم حديثة وسهلة الاستخدام."
+    />
+    <meta
+      name="keywords"
+      content="contact manager, smart contact manager, ContactHub, contact organizer, contact list app, address book app, phonebook manager, contact storage, manage contacts, contact app UI, responsive contact manager, contact CRUD app, HTML CSS JS project, web contact manager, smart contact organizer"
+    />
+    <meta name="author" content="Shimaa Mostafa - Frontend Developer" />
+    <title>ContactHub - Smart Contact Manager</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="" />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&amp;display=swap"
+      rel="stylesheet"
+    />
+    <link rel="icon" href="./images/favicon.png" />
+    <link rel="stylesheet" href="./css/bootstrap.min.css" />
+    <link rel="stylesheet" href="./css/all.min.css" />
+    <link rel="stylesheet" href="./css/style.css" />
+    <link rel="stylesheet" href="./css/media.css" />
+  </head>
+  <body>
+    <nav class="navbar navbar-expand-lg px-2 fixed-top">
+      <div class="container-fluid w-90">
+        <div class="d-flex justify-content-center align-items-center">
+          <div class="style-i me-2">
+            <i class="fa-solid fa-address-book me-3"></i>
+          </div>
+          <div class="navbar-brand">
+            <p class="mb-0 fw-bold fs-big">
+              Contact<span class="primary-color">Hub</span>
+            </p>
+            <p class="fs-small mb-0 gray-color">Smart Contact Manager</p>
+          </div>
+        </div>
+        <div class="collapse navbar-collapse" id="navbarSupportedContent">
+          <ul class="navbar-nav mb-lg-0 w-fitContent ms-auto">
+            <!-- Button trigger modal -->
+            <li class="nav-item w-fitContent me-4 mt-2">
+              <button
+                type="button"
+                class="btn btn-primary fw-bold text-white w-fitContent"
+                data-bs-toggle="modal"
+                data-bs-target="#staticBackdrop"
+              >
+                <i class="fa-solid fa-plus text-white"></i>Add
+                <span class="d-none">Contact</span>
+              </button>
+            </li>
+            <li class="nav-item w-fitContent">
+              <i class="fa-solid fa-bell me-2 pt-3"></i>
+            </li>
+            <li class="nav-item w-fitContent">
+              <i class="fa-solid fa-gear me-2 pt-3"></i>
+            </li>
+            <li class="nav-item w-fitContent">
+              <span class="me-1 mt-2"
+                ><img src="./images/avatar-2.jpg" alt="man"
+              /></span>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </nav>
+    <main>
+      <section class="py-5">
+        <div class="container-fluid w-90" id="test">
+          <div class="row g-2">
+            <div class="col-md-4 col-6">
+              <div class="box-title d-flex">
+                <div class="total-1 me-2 w-icon">
+                  <i class="fa solid fa-users text-white"></i>
+                </div>
+                <div>
+                  <p class="style-p mb-0">TOTAL</p>
+                  <p id="totelTotal" class="fw-bold text-black fs-5 mb-0">0</p>
+                </div>
+              </div>
+            </div>
+            <div class="col-md-4 col-6">
+              <div class="box-title d-flex">
+                <div class="total-2 me-2 w-icon">
+                  <i class="fa solid fa-star text-white"></i>
+                </div>
+                <div>
+                  <p class="style-p mb-0">Favorites</p>
+                  <p id="totalFav" class="fw-bold text-black fs-5 mb-0">0</p>
+                </div>
+              </div>
+            </div>
+            <div class="col-md-4 col-6">
+              <div class="box-title d-flex">
+                <div class="total-3 me-2 w-icon">
+                  <i class="fa solid fa-heart-pulse text-white"></i>
+                </div>
+                <div>
+                  <p class="style-p mb-0">Emergency</p>
+                  <p id="totalEmergency" class="fw-bold text-black fs-5 mb-0">
+                    0
+                  </p>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="row g-2 mt-4">
+            <div class="col-md-9 col-12">
+              <h2 class="fw-semibold mb-0">All Contacts</h2>
+              <p class="mb-0 fw-medium fs-small gray-color-sub">
+                Manage and organize your
+                <span id="totelcontacts">0</span> contacts
+              </p>
+              <div class="relative mt-4">
+                <div class="search-style">
+                  <i class="fa-solid fa-magnifying-glass gray-color-sub"></i>
+                </div>
+                <input
+                  class="form-control me-2 mb-3"
+                  type="search"
+                  placeholder="Search by name, phone, or email..."
+                  aria-label="Search"
+                  oninput="searchByName(this.value)"
+                />
+              </div>
+              <div id="noContacts" class="py-20 mt-4 text-center">
+                <div><i class="fa-solid fa-address-book"></i></div>
+                <p class="mb-0 fs-6 fw-bold gray-color">No contacts found</p>
+                <p class="mb-0 gray-color-sub fw-medium">
+                  Click "Add Contact" to get started
+                </p>
+              </div>
+              <!-- <div class="container-fluid w-90 "> -->
+              <div class="row row-cols-1 row-cols-md-3 g-4 d-none" id="card">
+                <div class="col">
+                  <div class="card h-100">
+                    <div>
+                      <div class="p-2 d-flex">
+                        <div class="total-f me-2 w-icon position-relative">
+                          <span class="text-center text-white fw-bold"
+                            ><p class="p-font">
+                              <i
+                                class="fa-solid fa-user text-white fs-small-3"
+                              ></i></p
+                          ></span>
+                        </div>
+                        <div>
+                          <p class="style-fn mb-0">Shimaa Mustafa</p>
+                          <p class="fw-bold fs-small-2 gray-color-sub mb-0">
+                            <i
+                              class="fa-solid fa-phone text-primary me-1 pt-2 ps-2 pb-2 pe-icon rounded-2"
+                            ></i
+                            >01030500805
+                          </p>
+                        </div>
+                      </div>
+                    </div>
+                    <div class="card-body">
+                      <div class="card-text d-flex">
+                        <div class="emailw-icon">
+                          <i class="fa-solid fa-envelope fs-small"></i>
+                        </div>
+                        <p class="gray-color-sub">shimaamustafaaa7@gmail.com</p>
+                      </div>
+                      <div class="card-text d-flex mb-3">
+                        <div class="locationw-icon">
+                          <i class="fa-solid fa-location-dot fs-small"></i>
+                        </div>
+                        <p class="gray-color-sub">10th of ramadam city</p>
+                      </div>
+                      <span class="box-select"
+                        ><small class="psmall-color">Other</small></span
+                      >
+                    </div>
+                    <div
+                      class="card-footer d-flex justify-content-between py-2"
+                    >
+                      <div class="icons-footer d-flex">
+                        <div class="icon-phone">
+                          <a href="tel:01012345678" title="Call">
+                            <i class="fa-solid fa-phone fs-small"></i>
+                          </a>
+                        </div>
+                        <div class="icon-email">
+                          <a href="mailto:test@gmail.com" title="Email">
+                            <i class="fa-solid fa-envelope fs-small"></i>
+                          </a>
+                        </div>
+                      </div>
+                      <div class="icons-2footer d-flex">
+                        <div class="icon-star">
+                          <i class="fa-solid fa-star text-warning fs-small"></i>
+                        </div>
+                        <div class="icon-heart">
+                          <i class="fa-solid fa-heart-pulse fs-small"></i>
+                        </div>
+                        <div class="icon-pen">
+                          <i class="fa-solid fa-pen fs-small"></i>
+                        </div>
+                        <div class="icon-pasket">
+                          <i class="fa-solid fa-trash fs-small"></i>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+              <!-- </div> -->
+            </div>
+
+            <div class="col-md-6 col-12 col-lg-3">
+              <div class="card mb-4">
+                <div class="card-header d-flex">
+                  <div class="star-i total-2">
+                    <i class="fa-solid fa-star text-white"></i>
+                  </div>
+                  <div>
+                    <p class="mb-0 fw-bold fs-small">Favorites</p>
+                    <p class="gray-color-sub fs-small-2 mb-0">Quick access</p>
+                  </div>
+                </div>
+                <div id="favduf" class="card-body d-block">
+                  <p class="card-text p-5 text-center gray-color-sub">
+                    No favorites yet
+                  </p>
+                </div>
+                <div id="favrcard" class="card-body d-none">
+                  <div class="p-2 d-flex bg-card">
+                    <div class="total-f me-2 w-icon position-relative">
+                      <span class="text-center text-white fw-bold"
+                        ><p class="p-font">
+                          <i
+                            class="fa-solid fa-user text-white fs-small-3"
+                          ></i></p
+                      ></span>
+                    </div>
+                    <div>
+                      <p class="style-fn mb-0">Shimaa Mustafa</p>
+                      <p class="fw-bold fs-small-2 gray-color-sub mb-0">
+                        01030500805
+                      </p>
+                    </div>
+                    <div>
+                      <i
+                        class="fa-solid fa-phone ms-3 pt-2 ps-2 pb-2 pe-icon rounded-2"
+                      ></i>
+                    </div>
+                  </div>
+                </div>
+              </div>
+              <div class="card mb-4">
+                <div class="card-header2 d-flex">
+                  <div class="hart-i total-3">
+                    <i class="fa solid fa-heart-pulse text-white"></i>
+                  </div>
+                  <div>
+                    <p class="mb-0 fw-bold fs-small">Emergency</p>
+                    <p class="gray-color-sub fs-small-2 mb-0">
+                      Urgent contacts
+                    </p>
+                  </div>
+                </div>
+                <div id="Emergduf" class="card-body d-block">
+                  <p class="card-text p-5 text-center gray-color-sub">
+                    No emergency contacts
+                  </p>
+                </div>
+                <div id="Emergcard" class="card-body d-none">
+                  <div class="p-2 d-flex bg-card">
+                    <div class="total-f me-2 w-icon position-relative">
+                      <span class="text-center text-white fw-bold"
+                        ><p class="p-font">
+                          <i
+                            class="fa-solid fa-user text-white fs-small-3"
+                          ></i></p
+                      ></span>
+                    </div>
+                    <div>
+                      <p class="style-fn mb-0">Shimaa Mustafa</p>
+                      <p class="fw-bold fs-small-2 gray-color-sub mb-0">
+                        01030500805
+                      </p>
+                    </div>
+                    <div>
+                      <i
+                        class="fa-solid fa-phone ms-3 pt-2 ps-2 pb-2 pe-icon rounded-2"
+                      ></i>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <!-- <div class="col-md-6 col-12 col-lg-3">
+                <div class="card mb-4">
+                  <div class="card-header2 d-flex">
+                    <div class="hart-i total-3">
+                      <i class="fa solid fa-heart-pulse text-white"></i>
+                    </div>
+                    <div>
+                      <p class="mb-0 fw-bold fs-small">Emergency</p>
+                      <p class="gray-color-sub fs-small-2 mb-0">
+                        Urgent contacts
+                      </p>
+                    </div>
+                  </div>
+                  <div id="Emergduf" class="card-body d-block">
+                    <p class="card-text p-5 text-center gray-color-sub">
+                      No emergency contacts
+                    </p>
+                  </div>
+                  <div id="Emergcard" class="card-body d-none">
+                    <div class="p-2 d-flex bg-card">
+                      <div class="total-f me-2 w-icon position-relative">
+                        <span class="text-center text-white fw-bold"
+                          ><p class="p-font">
+                            <i
+                              class="fa-solid fa-user text-white fs-small-3"
+                            ></i></p
+                        ></span>
+                      </div>
+                      <div>
+                        <p class="style-fn mb-0">Shimaa Mustafa</p>
+                        <p class="fw-bold fs-small-2 gray-color-sub mb-0">
+                          01030500805
+                        </p>
+                      </div>
+                      <div>
+                        <i
+                          class="fa-solid fa-phone ms-3 pt-2 ps-2 pb-2 pe-icon rounded-2"
+                        ></i>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div> -->
+          </div>
+          <!-- ------------------ -->
+          <!-- Modal -->
+          <div
+            class="modal fade"
+            id="staticBackdrop"
+            data-bs-backdrop="static"
+            data-bs-keyboard="false"
+            tabindex="-1"
+            aria-labelledby="staticBackdropLabel"
+            aria-hidden="true"
+          >
+            <div class="modal-dialog modal-dialog-scrollable">
+              <div class="modal-content">
+                <div class="modal-header">
+                  <h1 class="modal-title fs-5 fw-bold" id="staticBackdropLabel">
+                    Add New Contact
+                  </h1>
+                  <button
+                    type="button"
+                    class="btn-close"
+                    data-bs-dismiss="modal"
+                    aria-label="Close"
+                  ></button>
+                </div>
+
+                <div class="modal-body">
+                  <div>
+                    <div class="row g-3">
+                      <div class="col-12">
+                        <div class="photo-block">
+                          <div class="avatar-wrapper">
+                            <div
+                              class="avatar"
+                              id="avatarPreview"
+                              title="User avatar"
+                            >
+                              <div class="img-style">
+                                <i class="fa-solid fa-user text-white"></i>
+                              </div>
+                            </div>
+                          </div>
+
+                          <label
+                            type="file"
+                            class="btn btn-outline-secondary change-photo-btn"
+                            id="openFileBtn"
+                            for="fileInput"
+                          >
+                            <i class="fa-solid fa-camera text-secondary"></i>
+                            <span id="changeText">Change Photo</span>
+                          </label>
+                        </div>
+                      </div>
+                      <div class="col-12">
+                        <label for="inputfn" class="form-label fw-semibold"
+                          >Full Name
+                          <span class="text-danger fw-bold">*</span></label
+                        >
+                        <input
+                          type="text"
+                          class="form-control"
+                          placeholder="Enter full name"
+                          id="inputfn"
+                        />
+                      </div>
+                      <div id="alertName" class="alert alert-danger d-none">
+                        Name should contain only letters and spaces (7-50
+                        characters)
+                      </div>
+                      <div class="col-12">
+                        <label for="inputphone" class="form-label fw-semibold"
+                          >Phone Number
+                          <span class="text-danger fw-bold">*</span></label
+                        >
+                        <input
+                          type="text"
+                          class="form-control"
+                          placeholder="e.g., 01012345678"
+                          id="inputphone"
+                        />
+                      </div>
+                      <div id="alertNum" class="alert alert-danger d-none">
+                        Please enter a valid Egyptian phone number
+                      </div>
+                      <div class="col-12">
+                        <label for="inputEmail" class="form-label fw-semibold"
+                          >Email Address</label
+                        >
+                        <input
+                          type="email"
+                          class="form-control"
+                          placeholder="name@example.com"
+                          id="inputEmail"
+                        />
+                      </div>
+                      <div id="alertEmail" class="alert alert-danger d-none">
+                        Please enter a valid email address
+                      </div>
+
+                      <div class="col-12">
+                        <label for="inputaddress" class="form-label fw-semibold"
+                          >Address
+                        </label>
+                        <input
+                          type="text"
+                          class="form-control"
+                          placeholder="Enter address"
+                          id="inputaddress"
+                        />
+                      </div>
+                      <div class="col-12">
+                        <label for="inputgroup" class="form-label fw-semibold"
+                          >Group</label
+                        >
+                        <select id="inputgroup" class="form-select">
+                          <option selected>Select a group</option>
+                          <option>Family</option>
+                          <option>Friends</option>
+                          <option>Work</option>
+                          <option>School</option>
+                          <option>Other</option>
+                        </select>
+                      </div>
+                      <div class="col-12">
+                        <label
+                          for="exampleFormControlTextarea1"
+                          class="form-label fw-semibold"
+                          >Notes</label
+                        >
+                        <textarea
+                          class="form-control"
+                          placeholder="Add notes about this contact"
+                          id="exampleFormControlTextarea1"
+                          rows="2"
+                        ></textarea>
+                      </div>
+                      <div class="col-4">
+                        <div class="form-check">
+                          <input
+                            class="form-check-input"
+                            type="checkbox"
+                            id="gridCheck1"
+                          />
+                          <label
+                            class="form-check-label fw-semibold"
+                            for="gridCheck1"
+                          >
+                            <i class="fa-solid fa-star text-warning"></i
+                            >Favorite
+                          </label>
+                        </div>
+                      </div>
+                      <div class="col-4">
+                        <div class="form-check">
+                          <input
+                            class="form-check-input"
+                            type="checkbox"
+                            id="gridCheck2"
+                          />
+                          <label
+                            class="form-check-label fw-semibold"
+                            for="gridCheck2"
+                          >
+                            <i class="fa-solid fa-heart-pulse text-danger"></i
+                            >Emergency
+                          </label>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="modal-footer text-center">
+                  <button
+                    type="button"
+                    class="btn btn-secondary w-45 fw-bold"
+                    data-bs-dismiss="modal"
+                  >
+                    Cancel
+                  </button>
+                  <button
+                    id="savebut"
+                    type="button"
+                    onclick="addNumber()"
+                    class="btn btn-primary w-45 text-white fw-bold d-block"
+                  >
+                    <i class="fa-solid fa-check text-white me-2 fs-small"></i
+                    >Save Contact
+                  </button>
+
+                  <button
+                    type="button"
+                    id="updatebut"
+                    onclick="updateNumPrsonal()"
+                    class="btn btn-primary w-45 text-white fw-bold d-none"
+                  >
+                    <i class="fa-solid fa-check text-white me-2 fs-small"></i
+                    >Update Contact
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+          <!-- ------------------------- -->
+        </div>
+      </section>
+    </main>
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+    <script src="./js/bootstrap.bundle.min.js"></script>
+    <script src="./js/index.js"></script>
+  </body>
+</html>
